@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 280 80">
+  <defs>
+    <linearGradient id="textGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" style="stop-color:#ffffff;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#e0e0e0;stop-opacity:1" />
+    </linearGradient>
+  </defs>
+  
+  <!-- Logo Mark -->
+  <rect x="0" y="10" width="60" height="60" rx="8" fill="#000000" stroke="#333333" stroke-width="1"/>
+  
+  <!-- T inside mark -->
+  <rect x="12" y="22" width="36" height="5" rx="1" fill="#ffffff"/>
+  <rect x="26" y="22" width="8" height="35" rx="1" fill="#ffffff"/>
+  
+  <!-- E accent lines -->
+  <line x1="12" y1="62" x2="28" y2="62" stroke="#888888" stroke-width="2" stroke-linecap="round"/>
+  <line x1="32" y1="62" x2="48" y2="62" stroke="#888888" stroke-width="2" stroke-linecap="round"/>
+  
+  <!-- Text: TaxEase -->
+  <text x="75" y="52" font-family="Outfit, sans-serif" font-size="38" font-weight="700" fill="url(#textGrad)">
+    Tax<tspan fill="#888888">Ease</tspan>
+  </text>
+  
+  <!-- Tagline -->
+  <text x="76" y="70" font-family="Outfit, sans-serif" font-size="10" font-weight="400" fill="#666666" letter-spacing="2">
+    SOUTH AFRICAN TAX PLATFORM
+  </text>
+</svg>

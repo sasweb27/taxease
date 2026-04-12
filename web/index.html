@@ -1,0 +1,1967 @@
+<!DOCTYPE html>
+<html class="scroll-smooth antialiased" lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" name="viewport" />
+    <meta name="theme-color" content="#0f172a">
+
+    <!-- Primary Meta Tags -->
+    <title>TaxEase | SARS Compliant Tax Assistant & Filing Guide 2026/2027</title>
+    <meta name="title" content="TaxEase | SARS Compliant Tax Assistant & Filing Guide 2026/2027">
+    <meta name="description"
+        content="South Africa's premier AI-powered tax assistant. Calculate PIT, generate objection packs, estimate municipal rates, and follow our step-by-step SARS filing guide. Compliant with 2026/2027 tax laws.">
+    <meta name="keywords"
+        content="SARS eFiling, Tax Return South Africa, ITR12 Guide, Tax Calculator 2026, Municipal Rates Calculator, Objection Builder, AI Tax Advisor, TaxEase">
+    <meta name="author" content="TaxEase South Africa">
+    <meta name="robots" content="index, follow">
+    <meta name="revisit-after" content="7 days">
+    <meta name="language" content="English">
+
+    <!-- Open Graph / Facebook -->
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://taxease.surge.sh/">
+    <meta property="og:title" content="TaxEase | SARS Tax Assistant & Municipal Rates Guide 2026/2027">
+    <meta property="og:description"
+        content="South Africa's most intelligent tax assistant. Grounded in the Income Tax Act, accurate calculations, and 24/7 tax advice.">
+    <meta property="og:image" content="https://taxease.surge.sh/logo.jpg">
+
+    <!-- Twitter -->
+    <meta property="twitter:card" content="summary_large_image">
+    <meta property="twitter:url" content="https://taxease.surge.sh/">
+    <meta property="twitter:title" content="TaxEase | SARS Tax Assistant">
+    <meta property="twitter:description" content="AI-powered tax intelligence grounded in South African law.">
+    <meta property="twitter:image" content="https://taxease.surge.sh/logo.jpg">
+
+    <!-- Structured Data (JSON-LD) -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "SoftwareApplication",
+      "name": "TaxEase",
+      "url": "https://taxease.surge.sh/",
+      "description": "AI-powered tax assistant for South African taxpayers, featuring calculation engines, objection builders, and filing guides.",
+      "applicationCategory": "FinanceApplication",
+      "operatingSystem": "Web",
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "ZAR"
+      },
+      "author": {
+        "@type": "Organization",
+        "name": "TaxEase South Africa"
+      }
+    }
+    </script>
+    <link rel="manifest" href="/manifest.json">
+
+    <!-- Fonts: Inter (UI) & JetBrains Mono (Data) -->
+    <link href="https://fonts.googleapis.com" rel="preconnect" />
+    <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect" />
+    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@300;400;500;600;700&amp;display=swap"
+        rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1"
+        rel="stylesheet" />
+
+    <!-- Styles -->
+    <link href="style.css" rel="stylesheet" />
+
+    <!-- Tailwind CDN with Config -->
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <script>
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        primary: "#000000",
+                        secondary: "#FFFFFF",
+                        slate: "#708090",
+                        "tech-gray": "#1A1A1A",
+                    },
+                    fontFamily: {
+                        mono: ["IBM Plex Mono", "monospace"],
+                    },
+                },
+            },
+        };
+    </script>
+
+    <style type="text/tailwindcss">
+        :root {
+            --grid-line: rgba(255, 255, 255, 0.05);
+            --border-thin: 0.5px;
+        }
+        body {
+            background-color: #000000;
+            color: #FFFFFF;
+            font-family: 'IBM Plex Mono', monospace;
+            cursor: crosshair;
+        }
+        .grid-overlay {
+            background-image: linear-gradient(var(--grid-line) 1px, transparent 1px),
+                              linear-gradient(90deg, var(--grid-line) 1px, transparent 1px);
+            background-size: 20px 20px;
+        }
+        .glass-node {
+            background: rgba(255, 255, 255, 0.03);
+            backdrop-filter: blur(10px);
+            border: var(--border-thin) solid rgba(255, 255, 255, 0.1);
+        }
+        .scan-line {
+            width: 100%;
+            height: 2px;
+            background: rgba(255, 255, 255, 0.2);
+            position: absolute;
+            top: 0;
+            left: 0;
+            animation: scan 4s linear infinite;
+        }
+        @keyframes scan {
+            0% { transform: translateY(0); opacity: 0; }
+            50% { opacity: 1; }
+            100% { transform: translateY(100%); opacity: 0; }
+        }
+        .sidebar-border { border-right: 0.5px solid rgba(255,255,255,0.1); }
+        .sidebar-open span[class*="group-hover:opacity-100"] { opacity: 1 !important; }
+        .technical-line { height: 0.5px; background: rgba(255,255,255,0.2); }
+        /* Formula Blocks */
+        .formula-block {
+            background: rgba(0, 0, 0, 0.4);
+            border-left: 2px solid #fff;
+            padding: 1rem;
+            margin: 1rem 0;
+            font-family: 'IBM Plex Mono', monospace;
+            font-size: 13px;
+            color: #fff;
+            letter-spacing: 0.05em;
+        }
+
+        /* Action Chips */
+        .chips-container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            margin-top: 1rem;
+        }
+
+        .action-chip {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            color: rgba(255, 255, 255, 0.6);
+            padding: 0.4rem 0.8rem;
+            border-radius: 20px;
+            font-size: 9px;
+            font-weight: bold;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            transition: all 0.2s;
+        }
+
+        .action-chip:hover {
+            background: #fff;
+            color: #000;
+            border-color: #fff;
+        }
+
+        /* Alert Note */
+        .alert-note {
+            background: rgba(255, 255, 255, 0.02);
+            border: 1px dashed rgba(255, 255, 255, 0.1);
+            padding: 1rem;
+            margin-top: 1rem;
+            font-size: 9px;
+            color: rgba(255, 255, 255, 0.4);
+            line-height: 1.6;
+        }
+
+        /* ==============================
+           CHAT MESSAGE DIFFERENTIATION
+           ============================== */
+
+        /* Base message style */
+        .message {
+            max-width: 85%;
+            padding: 16px 20px;
+            border-radius: 12px;
+            font-size: 11px;
+            line-height: 1.7;
+            word-wrap: break-word;
+            animation: fadeIn 0.3s ease-out;
+            position: relative;
+        }
+
+        /* USER MESSAGES — white block, black text, right-aligned */
+        .message.user {
+            background: #FFFFFF;
+            color: #000000;
+            margin-left: auto;
+            margin-right: 0;
+            border-bottom-right-radius: 2px;
+            font-weight: 500;
+            box-shadow: 0 1px 4px rgba(255, 255, 255, 0.1);
+        }
+
+        /* AI MESSAGES — black block, white text, left-aligned */
+        .message.ai {
+            background: #0a0a0a;
+            color: #e0e0e0;
+            margin-right: auto;
+            margin-left: 0;
+            border-bottom-left-radius: 2px;
+            border: 0.5px solid rgba(255, 255, 255, 0.12);
+            box-shadow: 0 1px 6px rgba(0, 0, 0, 0.4);
+        }
+
+        .message.ai strong {
+            color: #ffffff;
+        }
+
+        .message.ai em {
+            color: rgba(255, 255, 255, 0.5);
+        }
+
+        /* Error messages */
+        .message.ai.error-message {
+            border-color: rgba(255, 80, 80, 0.3);
+            background: rgba(20, 0, 0, 0.9);
+        }
+
+        .error-content {
+            display: flex;
+            align-items: flex-start;
+            gap: 8px;
+        }
+
+        .error-icon {
+            flex-shrink: 0;
+        }
+
+        /* Source badges inside AI messages */
+        .sources-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+            margin-bottom: 10px;
+        }
+
+        .source-badge {
+            background: rgba(255, 255, 255, 0.06);
+            border: 0.5px solid rgba(255, 255, 255, 0.15);
+            color: rgba(255, 255, 255, 0.5);
+            padding: 2px 8px;
+            border-radius: 3px;
+            font-size: 8px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+        }
+
+        /* Tables inside AI messages */
+        .message.ai table,
+        .ai-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 10px 0;
+            font-size: 10px;
+        }
+
+        .message.ai table th,
+        .ai-table th {
+            background: rgba(255, 255, 255, 0.06);
+            text-align: left;
+            padding: 6px 10px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            color: rgba(255, 255, 255, 0.7);
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            font-size: 9px;
+        }
+
+        .message.ai table td,
+        .ai-table td {
+            padding: 5px 10px;
+            border-bottom: 0.5px solid rgba(255, 255, 255, 0.06);
+            color: rgba(255, 255, 255, 0.7);
+        }
+
+        /* Lists inside AI messages */
+        .message.ai ul {
+            padding-left: 0;
+            list-style: none;
+            margin: 6px 0;
+        }
+
+        .message.ai li {
+            padding: 3px 0 3px 12px;
+            position: relative;
+        }
+
+        .message.ai li::before {
+            content: '›';
+            position: absolute;
+            left: 0;
+            color: rgba(255, 255, 255, 0.3);
+        }
+
+        /* Structured data panel */
+        .structured-data {
+            background: rgba(255, 255, 255, 0.03);
+            border: 0.5px solid rgba(255, 255, 255, 0.08);
+            padding: 10px;
+            margin-top: 10px;
+            font-size: 10px;
+        }
+
+        .sd-section {
+            color: rgba(255, 255, 255, 0.4);
+            margin-bottom: 6px;
+        }
+
+        .sd-table {
+            width: 100%;
+        }
+
+        .sd-table td {
+            padding: 4px 8px;
+            border-bottom: 0.5px solid rgba(255, 255, 255, 0.06);
+        }
+
+        .sd-table td:last-child {
+            text-align: right;
+            font-weight: 600;
+        }
+
+        .sd-final {
+            margin-top: 8px;
+            border-top: 1px solid rgba(255, 255, 255, 0.15);
+            padding-top: 8px;
+        }
+
+        .sd-total-row {
+            display: flex;
+            justify-content: space-between;
+            padding: 4px 0;
+            font-weight: 700;
+            color: #fff;
+        }
+
+        /* Next action */
+        .next-action {
+            margin-top: 10px;
+            padding: 8px 12px;
+            background: rgba(255, 255, 255, 0.04);
+            border-left: 2px solid rgba(255, 255, 255, 0.2);
+            font-size: 10px;
+            color: rgba(255, 255, 255, 0.6);
+        }
+
+        /* Typing indicator */
+        .typing-indicator {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            padding: 12px 16px !important;
+            max-width: 120px !important;
+        }
+
+        .typing-dots {
+            display: flex;
+            gap: 4px;
+        }
+
+        .typing-dots span {
+            width: 5px;
+            height: 5px;
+            background: rgba(255, 255, 255, 0.4);
+            border-radius: 50%;
+            animation: typingBounce 1.2s infinite ease-in-out;
+        }
+
+        .typing-dots span:nth-child(2) { animation-delay: 0.2s; }
+        .typing-dots span:nth-child(3) { animation-delay: 0.4s; }
+
+        @keyframes typingBounce {
+            0%, 80%, 100% { transform: translateY(0); opacity: 0.4; }
+            40% { transform: translateY(-6px); opacity: 1; }
+        }
+
+        .typing-text {
+            font-size: 9px;
+            color: rgba(255, 255, 255, 0.3);
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(6px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</head>
+
+<body class="antialiased selection:bg-white selection:text-black min-h-screen">
+    <!-- BACKGROUND GRID LAYER -->
+    <div class="fixed inset-0 grid-overlay pointer-events-none z-0"></div>
+
+    <!-- MOBILE HAMBURGER BUTTON -->
+    <button id="mobile-hamburger" onclick="toggleMobileMenu()"
+        class="lg:hidden fixed top-3 left-3 z-[60] p-2 rounded-lg bg-black/80 backdrop-blur-md border border-white/10 text-white/80 hover:text-white hover:bg-white/10 transition-all">
+        <span class="material-symbols-outlined text-xl">menu</span>
+    </button>
+
+    <!-- MOBILE OVERLAY -->
+    <div id="mobile-overlay" onclick="toggleMobileMenu()"
+        class="lg:hidden fixed inset-0 bg-black/60 backdrop-blur-sm z-40 hidden opacity-0 transition-opacity duration-300">
+    </div>
+
+    <!-- COMMAND CENTER NAVIGATION (Vertical Sidebar) -->
+    <nav id="main-sidebar"
+        class="group fixed left-0 top-0 bottom-0 w-12 hover:w-64 sidebar-border flex flex-col py-6 gap-8 bg-black/90 backdrop-blur-md z-50 transition-all duration-300 ease-in-out border-r border-white/10 shadow-2xl overflow-hidden -translate-x-full lg:translate-x-0">
+
+        <!-- System Logo/Icon -->
+        <div class="w-full flex items-center px-3 gap-4 mb-4">
+            <a href="#dashboard" onclick="updateViewFromHash();"
+                class="shrink-0 w-6 h-6 hover:opacity-80 transition-opacity cursor-pointer">
+                <img src="sasweb-logo.png" alt="SASWEB"
+                    class="w-full h-full object-contain drop-shadow-[0_0_8px_rgba(255,255,255,0.5)]">
+            </a>
+            <span
+                class="text-white font-bold tracking-[0.2em] text-xs opacity-0 group-hover:opacity-100 transition-opacity duration-300 whitespace-nowrap delay-75">
+                SASWEB
+            </span>
+        </div>
+
+        <!-- Nav Icons -->
+        <div class="flex flex-col gap-2 w-full px-2">
+            <a id="nav-dashboard" href="#dashboard" onclick="updateViewFromHash(); toggleMobileMenuIfMobile();"
+                class="flex items-center gap-4 p-2 rounded-lg hover:bg-white/10 transition-colors cursor-pointer group/item">
+                <span
+                    class="material-symbols-outlined text-white/60 text-lg group-hover/item:text-white transition-colors shrink-0">terminal</span>
+                <span
+                    class="text-white/80 text-xs tracking-widest opacity-0 group-hover:opacity-100 transition-opacity duration-300 whitespace-nowrap delay-75">DASHBOARD</span>
+            </a>
+
+            <a id="nav-chat" href="#chat" onclick="updateViewFromHash(); toggleMobileMenuIfMobile();"
+                class="flex items-center gap-4 p-2 rounded-lg hover:bg-white/10 transition-colors cursor-pointer group/item">
+                <span
+                    class="material-symbols-outlined text-white/60 text-lg group-hover/item:text-white transition-colors shrink-0">smart_toy</span>
+                <span
+                    class="text-white/80 text-xs tracking-widest opacity-0 group-hover:opacity-100 transition-opacity duration-300 whitespace-nowrap delay-75">AI
+                    ADVISOR</span>
+            </a>
+
+            <a id="nav-rates" href="#rates" onclick="updateViewFromHash(); toggleMobileMenuIfMobile();"
+                class="flex items-center gap-4 p-2 rounded-lg hover:bg-white/10 transition-colors cursor-pointer group/item">
+                <span
+                    class="material-symbols-outlined text-white/60 text-lg group-hover/item:text-white transition-colors shrink-0">calculate</span>
+                <span
+                    class="text-white/80 text-xs tracking-widest opacity-0 group-hover:opacity-100 transition-opacity duration-300 whitespace-nowrap delay-75">RATES
+                    ESTIMATOR</span>
+            </a>
+
+            <a id="nav-objections" href="#objections" onclick="updateViewFromHash(); toggleMobileMenuIfMobile();"
+                class="flex items-center gap-4 p-2 rounded-lg hover:bg-white/10 transition-colors cursor-pointer group/item">
+                <span
+                    class="material-symbols-outlined text-white/60 text-lg group-hover/item:text-white transition-colors shrink-0">gavel</span>
+                <span
+                    class="text-white/80 text-xs tracking-widest opacity-0 group-hover:opacity-100 transition-opacity duration-300 whitespace-nowrap delay-75">OBJECTIONS</span>
+            </a>
+
+            <a id="nav-docs" href="#docs" onclick="updateViewFromHash(); toggleMobileMenuIfMobile();"
+                class="flex items-center gap-4 p-2 rounded-lg hover:bg-white/10 transition-colors cursor-pointer group/item">
+                <span
+                    class="material-symbols-outlined text-white/60 text-lg group-hover/item:text-white transition-colors shrink-0">assignment</span>
+                <span
+                    class="text-white/80 text-xs tracking-widest opacity-0 group-hover:opacity-100 transition-opacity duration-300 whitespace-nowrap delay-75">FILING
+                    GUIDE</span>
+            </a>
+        </div>
+
+        <!-- Status Column -->
+        <div class="mt-auto flex flex-col items-center gap-4 text-[8px] tracking-tighter text-white/40"
+            style="writing-mode: vertical-rl;">
+            SYSTEM STATUS: ACTIVE
+        </div>
+    </nav>
+
+    <!-- MAIN CONTENT SPACE -->
+    <main class="ml-12 min-h-screen relative z-10 flex flex-col">
+        <!-- GLOBAL TECH HEADER -->
+        <header
+            class="h-12 border-b border-white/10 flex items-center justify-between px-4 bg-black/50 backdrop-blur-md sticky top-0 z-40">
+            <div class="flex items-center gap-3">
+                <span class="text-[9px] font-bold tracking-[0.3em] text-white">TAXEASE//AIP</span>
+                <div class="h-1 w-8 bg-white/20 relative overflow-hidden">
+                    <div class="absolute inset-0 bg-white w-1/2 animate-pulse"></div>
+                </div>
+            </div>
+            <div class="flex items-center gap-6">
+                <!-- Data Streams Status -->
+                <div class="hidden sm:flex items-center gap-3">
+                    <span class="text-[8px] text-[#708090] font-medium tracking-widest uppercase">Streams:
+                        402_SYN</span>
+                    <span class="text-[8px] text-[#708090] font-medium tracking-widest uppercase">LAT: 12ms</span>
+                </div>
+                <div class="flex items-center gap-2">
+                    <div class="w-2 h-2 rounded-full bg-green-500 animate-pulse"></div>
+                    <span class="text-[8px] font-bold tracking-widest uppercase">LIVE</span>
+                </div>
+                <span onclick="window.location.hash='login'; if(typeof updateViewFromHash==='function') updateViewFromHash();"
+                    class="material-symbols-outlined text-xs text-white cursor-pointer hover:rotate-90 transition-transform">settings</span>
+            </div>
+        </header>
+
+        <!-- Old reg-modal removed — settings gear now navigates to #login view -->
+
+        <!-- SCROLLABLE CONTENT BODY -->
+        <div class="flex-1 overflow-y-auto overflow-x-hidden p-6 lg:p-10" id="main-scroll-area">
+            <div class="max-w-7xl mx-auto w-full space-y-12 pb-24">
+
+                <!-- DASHBOARD VIEW — IMMERSIVE 3D FEATURE SHOWCASE -->
+                <section id="dashboard-view" class="space-y-8">
+
+                    <!-- HERO -->
+                    <div class="dashboard-hero">
+                        <div class="hero-logo-perspective">
+                            <div class="hero-logo-3d">TAXEASE</div>
+                        </div>
+                        <div class="flex items-center gap-2 justify-center mb-6">
+                            <span class="w-1.5 h-1.5 bg-white"></span>
+                            <p class="text-[9px] uppercase tracking-[0.4em] text-slate">Command Center // 2026.02</p>
+                        </div>
+                        <h1>YOUR<br /><strong>SARS COMPLIANCE</strong><br />COMMAND CENTER</h1>
+                        <p class="hero-subtitle">Explore every tool at your disposal — hover, click, launch</p>
+                        <div class="hero-line-anim"></div>
+                    </div>
+
+                    <div class="dash-divider"></div>
+
+                    <!-- 3D FEATURE CARDS GRID -->
+                    <div class="feature-grid" id="feature-grid">
+
+                        <!-- Card 1: AI Tax Advisor -->
+                        <div class="feature-card-3d scroll-reveal"
+                            onclick="location.hash='#chat'; updateViewFromHash();">
+                            <div class="feature-card-inner">
+                                <div class="card-glow-dot"></div>
+                                <div class="feature-icon-wrap">
+                                    <div class="icon-bg"></div>
+                                    <span class="material-symbols-outlined"
+                                        style="animation-delay: 0s;">smart_toy</span>
+                                </div>
+                                <p class="card-label">Module 01 // AI_ASSISTANT</p>
+                                <h3 class="card-title">AI Tax Advisor</h3>
+                                <p class="card-desc">
+                                    Ask any tax question — income brackets, filing deadlines, VAT rules, or property
+                                    objections.
+                                    The AI responds in real-time using grounded South African tax law. Just type a query
+                                    and hit enter.
+                                </p>
+                                <span class="card-cta">
+                                    Launch Chat <span class="material-symbols-outlined">arrow_forward</span>
+                                </span>
+                            </div>
+                        </div>
+
+                        <!-- Card 2: Rates Estimator -->
+                        <div class="feature-card-3d scroll-reveal"
+                            onclick="location.hash='#rates'; updateViewFromHash();">
+                            <div class="feature-card-inner">
+                                <div class="card-glow-dot"></div>
+                                <div class="feature-icon-wrap">
+                                    <div class="icon-bg"></div>
+                                    <span class="material-symbols-outlined"
+                                        style="animation-delay: 0.5s;">calculate</span>
+                                </div>
+                                <p class="card-label">Module 02 // MUNICIPAL_SYNC</p>
+                                <h3 class="card-title">Rates Estimator</h3>
+                                <p class="card-desc">
+                                    Estimate your monthly municipal costs — property rates, water, electricity, and
+                                    refuse.
+                                    Select your province and municipality from 257+ supported councils, enter your
+                                    property value, and get instant projections.
+                                </p>
+                                <span class="card-cta">
+                                    Calculate Rates <span class="material-symbols-outlined">arrow_forward</span>
+                                </span>
+                            </div>
+                        </div>
+
+                        <!-- Card 3: ITR12 Engine -->
+                        <div class="feature-card-3d scroll-reveal"
+                            onclick="location.hash='#objections'; updateViewFromHash();">
+                            <div class="feature-card-inner">
+                                <div class="card-glow-dot"></div>
+                                <div class="feature-icon-wrap">
+                                    <div class="icon-bg"></div>
+                                    <span class="material-symbols-outlined"
+                                        style="animation-delay: 1s;">precision_manufacturing</span>
+                                </div>
+                                <p class="card-label">Module 03 // STATUTORY_CALC</p>
+                                <h3 class="card-title">ITR12 Engine</h3>
+                                <p class="card-desc">
+                                    Compute your personal income tax using the latest SARS brackets and rebates.
+                                    Supports the 2026 Two-Pot retirement withdrawal, medical credits, pension
+                                    deductions, and crypto screening — all in one flow.
+                                </p>
+                                <span class="card-cta">
+                                    Run Calculation <span class="material-symbols-outlined">arrow_forward</span>
+                                </span>
+                            </div>
+                        </div>
+
+                        <!-- Card 4: Objection Builder -->
+                        <div class="feature-card-3d scroll-reveal"
+                            onclick="location.hash='#objections'; updateViewFromHash();">
+                            <div class="feature-card-inner">
+                                <div class="card-glow-dot"></div>
+                                <div class="feature-icon-wrap">
+                                    <div class="icon-bg"></div>
+                                    <span class="material-symbols-outlined" style="animation-delay: 1.5s;">gavel</span>
+                                </div>
+                                <p class="card-label">Module 04 // DISPUTE_PROTOCOL</p>
+                                <h3 class="card-title">Objection Builder</h3>
+                                <p class="card-desc">
+                                    Formally dispute your municipal property valuation. Walk through a 4-step wizard —
+                                    enter property details, current vs. argued values, motivation, and evidence.
+                                    The system generates a complete legal objection pack ready for submission.
+                                </p>
+                                <span class="card-cta">
+                                    Draft Objection <span class="material-symbols-outlined">arrow_forward</span>
+                                </span>
+                            </div>
+                        </div>
+
+                        <!-- Card 5: Filing Guide -->
+                        <div class="feature-card-3d scroll-reveal"
+                            onclick="location.hash='#docs'; updateViewFromHash();">
+                            <div class="feature-card-inner">
+                                <div class="card-glow-dot"></div>
+                                <div class="feature-icon-wrap">
+                                    <div class="icon-bg"></div>
+                                    <span class="material-symbols-outlined"
+                                        style="animation-delay: 2s;">assignment</span>
+                                </div>
+                                <p class="card-label">Module 05 // SARS_FILING</p>
+                                <h3 class="card-title">Filing Guide</h3>
+                                <p class="card-desc">
+                                    Step-by-step walkthrough for filing your SARS 2026/2027 individual tax return.
+                                    From eFiling registration to final assessment — every stage clearly explained
+                                    with SARS-compliant guidance, document checklists, and deadline alerts.
+                                </p>
+                                <span class="card-cta">
+                                    Start Guide <span class="material-symbols-outlined">arrow_forward</span>
+                                </span>
+                            </div>
+                        </div>
+
+                        <!-- Card 6: Asset Surveillance -->
+                        <div class="feature-card-3d scroll-reveal"
+                            onclick="location.hash='#monitor'; updateViewFromHash();">
+                            <div class="feature-card-inner">
+                                <div class="card-glow-dot"></div>
+                                <div class="feature-icon-wrap">
+                                    <div class="icon-bg"></div>
+                                    <span class="material-symbols-outlined"
+                                        style="animation-delay: 2.5s;">monitoring</span>
+                                </div>
+                                <p class="card-label">Module 06 // ASSET_TRACKER</p>
+                                <h3 class="card-title">Asset Surveillance</h3>
+                                <p class="card-desc">
+                                    Register your properties and track real-time valuation changes.
+                                    The system monitors municipal roll updates, flags risk levels, and alerts you to
+                                    objection windows — so you never miss a deadline.
+                                </p>
+                                <span class="card-cta">
+                                    Track Assets <span class="material-symbols-outlined">arrow_forward</span>
+                                </span>
+                            </div>
+                        </div>
+
+                    </div>
+
+                    <div class="dash-divider"></div>
+
+                    <!-- STATS BAR -->
+                    <div class="dash-stats-bar">
+                        <div class="dash-stat-item">
+                            <div class="dash-stat-value"><span class="count-up" data-target="257">0</span>+</div>
+                            <div class="dash-stat-label">Municipalities</div>
+                        </div>
+                        <div class="dash-stat-item">
+                            <div class="dash-stat-value"><span class="count-up" data-target="7">0</span></div>
+                            <div class="dash-stat-label">Tax Brackets</div>
+                        </div>
+                        <div class="dash-stat-item">
+                            <div class="dash-stat-value"><span class="count-up" data-target="4">0</span>-Step</div>
+                            <div class="dash-stat-label">Objection Wizard</div>
+                        </div>
+                        <div class="dash-stat-item">
+                            <div class="dash-stat-value"><span class="count-up" data-target="8">0</span>-Step</div>
+                            <div class="dash-stat-label">Filing Guide</div>
+                        </div>
+                    </div>
+
+                    <!-- Inline interaction script for 3D tilt + scroll reveal + counter -->
+                    <script>
+                        (function () {
+                            // ---- SCROLL REVEAL via IntersectionObserver ----
+                            const revealObserver = new IntersectionObserver((entries) => {
+                                entries.forEach(entry => {
+                                    if (entry.isIntersecting) {
+                                        entry.target.classList.add('revealed');
+                                        revealObserver.unobserve(entry.target);
+                                    }
+                                });
+                            }, { threshold: 0.15, rootMargin: '0px 0px -40px 0px' });
+
+                            document.querySelectorAll('.scroll-reveal').forEach(el => revealObserver.observe(el));
+
+                            // ---- 3D TILT on mousemove ----
+                            document.querySelectorAll('.feature-card-3d').forEach(card => {
+                                const inner = card.querySelector('.feature-card-inner');
+                                if (!inner) return;
+
+                                card.addEventListener('mousemove', (e) => {
+                                    const rect = card.getBoundingClientRect();
+                                    const x = e.clientX - rect.left;
+                                    const y = e.clientY - rect.top;
+                                    const centerX = rect.width / 2;
+                                    const centerY = rect.height / 2;
+                                    const rotateX = ((y - centerY) / centerY) * -8;
+                                    const rotateY = ((x - centerX) / centerX) * 8;
+                                    inner.style.transform = `perspective(800px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) scale(1.02)`;
+                                });
+
+                                card.addEventListener('mouseleave', () => {
+                                    inner.style.transform = 'perspective(800px) rotateX(0) rotateY(0) scale(1)';
+                                });
+                            });
+
+                            // ---- COUNT-UP ANIMATION ----
+                            const counterObserver = new IntersectionObserver((entries) => {
+                                entries.forEach(entry => {
+                                    if (entry.isIntersecting) {
+                                        const el = entry.target;
+                                        const target = parseInt(el.getAttribute('data-target'), 10);
+                                        if (isNaN(target)) return;
+                                        let current = 0;
+                                        const step = Math.max(1, Math.ceil(target / 40));
+                                        const interval = setInterval(() => {
+                                            current += step;
+                                            if (current >= target) {
+                                                current = target;
+                                                clearInterval(interval);
+                                            }
+                                            el.textContent = current;
+                                        }, 30);
+                                        counterObserver.unobserve(el);
+                                    }
+                                });
+                            }, { threshold: 0.5 });
+
+                            document.querySelectorAll('.count-up').forEach(el => counterObserver.observe(el));
+                        })();
+                    </script>
+
+                </section>
+
+                <!-- CHAT VIEW (TECHNICAL DATA STREAM) -->
+                <section id="chat-view"
+                    class="hidden fixed inset-0 z-50 bg-black flex flex-col motion-safe:animate-fade-in">
+
+                    <!-- Professional Header -->
+                    <div class="h-16 px-6 border-b border-white/10 flex items-center justify-between bg-black/95 backdrop-blur-sm shrink-0">
+                        <div class="flex items-center gap-3">
+                            <button onclick="window.location.hash=''; document.getElementById('chat-view').classList.add('hidden')"
+                                class="p-2 hover:bg-white/5 rounded-lg transition-colors mr-2">
+                                <span class="material-symbols-outlined text-slate text-xl">arrow_back</span>
+                            </button>
+                            <div class="w-8 h-8 rounded-full bg-gradient-to-br from-slate/20 to-white/10 flex items-center justify-center">
+                                <span class="material-symbols-outlined text-white text-lg">psychology</span>
+                            </div>
+                            <div>
+                                <h1 class="text-sm font-semibold text-white">TaxEase AI</h1>
+                                <p class="text-xs text-slate/60">Your SA Tax Assistant</p>
+                            </div>
+                        </div>
+                        <button id="new-chat-btn"
+                            class="flex items-center gap-2 px-4 py-2 text-sm text-slate hover:text-white hover:bg-white/5 rounded-lg transition-all"
+                            title="Start New Conversation">
+                            <span class="material-symbols-outlined text-base">refresh</span>
+                            <span>New Chat</span>
+                        </button>
+                    </div>
+
+                    <!-- Messages Area - Full Screen -->
+                    <div id="chat-container"
+                        class="flex-1 overflow-y-auto scroll-smooth">
+                        <!-- Empty State -->
+                        <div id="chat-empty-state" class="flex flex-col items-center justify-center h-full px-6 pb-32">
+                            <div class="max-w-2xl w-full space-y-8 text-center">
+                                <div class="w-16 h-16 mx-auto rounded-full bg-gradient-to-br from-slate/20 to-white/10 flex items-center justify-center">
+                                    <span class="material-symbols-outlined text-white text-3xl">psychology</span>
+                                </div>
+                                <div>
+                                    <h2 class="text-2xl font-bold text-white mb-2">How can I help you today?</h2>
+                                    <p class="text-slate/60">I'm your South African tax expert. Ask me anything about income tax, VAT, CGT, deductions, or SARS procedures.</p>
+                                </div>
+
+                                <!-- Suggestion Cards -->
+                                <div class="grid grid-cols-1 md:grid-cols-2 gap-3 pt-4">
+                                    <button onclick="document.getElementById('message-input').value='Calculate tax on R600,000 income'; document.getElementById('send-btn').click();"
+                                        class="p-4 text-left bg-white/5 hover:bg-white/10 border border-white/10 hover:border-white/20 rounded-xl transition-all group">
+                                        <div class="flex items-start gap-3">
+                                            <span class="material-symbols-outlined text-slate group-hover:text-white transition-colors">calculate</span>
+                                            <div>
+                                                <div class="text-sm font-medium text-white mb-1">Calculate Income Tax</div>
+                                                <div class="text-xs text-slate/60">Get instant tax calculations with breakdowns</div>
+                                            </div>
+                                        </div>
+                                    </button>
+
+                                    <button onclick="document.getElementById('message-input').value='When is the tax filing deadline?'; document.getElementById('send-btn').click();"
+                                        class="p-4 text-left bg-white/5 hover:bg-white/10 border border-white/10 hover:border-white/20 rounded-xl transition-all group">
+                                        <div class="flex items-start gap-3">
+                                            <span class="material-symbols-outlined text-slate group-hover:text-white transition-colors">event</span>
+                                            <div>
+                                                <div class="text-sm font-medium text-white mb-1">Filing Deadlines</div>
+                                                <div class="text-xs text-slate/60">Check important SARS dates</div>
+                                            </div>
+                                        </div>
+                                    </button>
+
+                                    <button onclick="document.getElementById('message-input').value='Add VAT to R10,000'; document.getElementById('send-btn').click();"
+                                        class="p-4 text-left bg-white/5 hover:bg-white/10 border border-white/10 hover:border-white/20 rounded-xl transition-all group">
+                                        <div class="flex items-start gap-3">
+                                            <span class="material-symbols-outlined text-slate group-hover:text-white transition-colors">receipt_long</span>
+                                            <div>
+                                                <div class="text-sm font-medium text-white mb-1">VAT Calculations</div>
+                                                <div class="text-xs text-slate/60">Add or remove VAT from amounts</div>
+                                            </div>
+                                        </div>
+                                    </button>
+
+                                    <button onclick="document.getElementById('message-input').value='What deductions can I claim?'; document.getElementById('send-btn').click();"
+                                        class="p-4 text-left bg-white/5 hover:bg-white/10 border border-white/10 hover:border-white/20 rounded-xl transition-all group">
+                                        <div class="flex items-start gap-3">
+                                            <span class="material-symbols-outlined text-slate group-hover:text-white transition-colors">savings</span>
+                                            <div>
+                                                <div class="text-sm font-medium text-white mb-1">Tax Deductions</div>
+                                                <div class="text-xs text-slate/60">Learn about allowable deductions</div>
+                                            </div>
+                                        </div>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Messages will be inserted here -->
+                    </div>
+
+                    <!-- Input Area - Professional & Calm -->
+                    <div class="border-t border-white/10 bg-black/95 backdrop-blur-sm shrink-0">
+                        <div class="max-w-4xl mx-auto px-6 py-4">
+                            <div class="relative bg-white/5 rounded-2xl border border-white/10 focus-within:border-white/20 transition-colors">
+                                <textarea id="message-input" rows="1"
+                                    class="block w-full bg-transparent border-0 px-6 py-4 pr-14 text-white text-sm placeholder:text-slate/40 focus:ring-0 resize-none max-h-32"
+                                    placeholder="Ask about tax calculations, deductions, or SARS procedures..."
+                                    style="field-sizing: content"></textarea>
+                                <button id="send-btn"
+                                    class="absolute bottom-3 right-3 p-2.5 bg-white text-black hover:bg-white/90 rounded-xl transition-all disabled:opacity-30 disabled:cursor-not-allowed">
+                                    <span class="material-symbols-outlined text-lg">send</span>
+                                </button>
+                            </div>
+                            <p class="text-xs text-center text-slate/40 mt-3">
+                                TaxEase AI can make mistakes. Verify important information with SARS or a registered tax practitioner.
+                            </p>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- RATES CALCULATOR (MUNICIPAL DATA NODE) -->
+                <section id="rates-view" class="hidden animate-fade-in max-w-6xl mx-auto">
+                    <div class="glass-node divide-y divide-white/5 overflow-hidden">
+                        <!-- Technical Component Header -->
+                        <div class="p-8 bg-black/40 border-b border-white/10">
+                            <div class="flex items-center gap-4 mb-3">
+                                <span class="material-symbols-outlined text-white opacity-40">hub</span>
+                                <h2 class="text-sm font-bold uppercase tracking-[0.3em] text-white">Municipal Estimator
+                                    // V3.2</h2>
+                            </div>
+                            <p class="text-[9px] text-slate uppercase tracking-widest font-light leading-relaxed">
+                                Real-time projection of municipal utility overheads based on provincial tariff
+                                benchmarks.
+                            </p>
+                        </div>
+
+                        <div
+                            class="grid grid-cols-1 lg:grid-cols-12 divide-y lg:divide-y-0 lg:divide-x divide-white/10">
+                            <!-- Inputs Panel -->
+                            <div class="lg:col-span-7 p-8 space-y-8">
+                                <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                                    <div class="space-y-2">
+                                        <label
+                                            class="block text-[8px] font-bold text-slate uppercase tracking-widest">Region
+                                            Selection</label>
+                                        <select id="province-select"
+                                            class="block w-full bg-transparent border-[0.5px] border-white/20 rounded-none py-3 px-4 text-[11px] font-mono text-white focus:border-white focus:ring-0">
+                                            <option value="" class="bg-black text-white">Select Region...</option>
+                                            <option value="Gauteng" class="bg-black text-white">Gauteng</option>
+                                            <option value="Western Cape" class="bg-black text-white">Western Cape
+                                            </option>
+                                            <option value="KwaZulu-Natal" class="bg-black text-white">KwaZulu-Natal
+                                            </option>
+                                            <option value="Eastern Cape" class="bg-black text-white">Eastern Cape
+                                            </option>
+                                            <option value="Free State" class="bg-black text-white">Free State</option>
+                                            <option value="Mpumalanga" class="bg-black text-white">Mpumalanga</option>
+                                            <option value="Limpopo" class="bg-black text-white">Limpopo</option>
+                                            <option value="North West" class="bg-black text-white">North West</option>
+                                            <option value="Northern Cape" class="bg-black text-white">Northern Cape
+                                            </option>
+                                        </select>
+                                    </div>
+                                    <div class="space-y-2">
+                                        <label
+                                            class="block text-[8px] font-bold text-slate uppercase tracking-widest">Utility
+                                            Cluster</label>
+                                        <select id="municipality-select" disabled
+                                            class="block w-full bg-transparent border-[0.5px] border-white/20 rounded-none py-3 px-4 text-[11px] font-mono text-white/40 disabled:opacity-30 focus:border-white focus:ring-0">
+                                            <option value="" class="bg-black text-white">Selection Pending...</option>
+                                        </select>
+                                    </div>
+                                    <div class="space-y-2">
+                                        <label
+                                            class="block text-[8px] font-bold text-slate uppercase tracking-widest">Asset
+                                            Valuation (ZAR)</label>
+                                        <div class="relative">
+                                            <span
+                                                class="absolute left-4 top-1/2 -translate-y-1/2 text-white/30 text-[10px]">&gt;</span>
+                                            <input type="number" id="prop-value"
+                                                class="block w-full bg-transparent border-[0.5px] border-white/20 rounded-none py-3 pl-10 pr-4 font-mono text-white text-[11px] focus:border-white focus:ring-0"
+                                                placeholder="VAL_AMOUNT">
+                                        </div>
+                                    </div>
+
+                                    <div class="grid grid-cols-2 gap-8">
+                                        <div class="space-y-2">
+                                            <label
+                                                class="block text-[8px] font-bold text-slate uppercase tracking-widest">Cons:
+                                                Water (kl)</label>
+                                            <input type="number" id="water-usage"
+                                                class="block w-full bg-transparent border-[0.5px] border-white/20 rounded-none py-3 px-4 font-mono text-white text-[11px] focus:border-white focus:ring-0"
+                                                placeholder="000">
+                                        </div>
+                                        <div class="space-y-2">
+                                            <label
+                                                class="block text-[8px] font-bold text-slate uppercase tracking-widest">Cons:
+                                                Elec (kWh)</label>
+                                            <input type="number" id="elec-usage"
+                                                class="block w-full bg-transparent border-[0.5px] border-white/20 rounded-none py-3 px-4 font-mono text-white text-[11px] focus:border-white focus:ring-0"
+                                                placeholder="000">
+                                        </div>
+                                    </div>
+                                    <button id="calculate-rates-btn"
+                                        class="w-full bg-white text-black py-5 text-[10px] font-bold uppercase tracking-[0.4em] hover:invert transition-all flex items-center justify-center gap-3">
+                                        RUN_ESTIMATION_PROTOCOL <span
+                                            class="material-symbols-outlined text-sm">precision_manufacturing</span>
+                                    </button>
+                                </div>
+
+                                <!-- Results Panel -->
+                                <div
+                                    class="lg:col-span-5 bg-black/40 p-10 flex flex-col justify-center relative overflow-hidden">
+                                    <div class="scan-line opacity-5"></div>
+                                    <div class="text-center mb-10">
+                                        <p
+                                            class="text-[8px] font-bold text-slate uppercase tracking-[0.3em] mb-4 text-white/60">
+                                            Estimated Projection</p>
+                                        <h3 id="total-monthly-cost"
+                                            class="text-5xl font-bold text-white font-mono tracking-tighter">
+                                            R 0.00</h3>
+                                    </div>
+
+                                    <div class="space-y-4 text-[10px] font-mono border-t border-white/10 pt-8 mt-4">
+                                        <div class="flex justify-between items-center text-white/60">
+                                            <span>PROPERTY_RATES</span>
+                                            <span id="res-prop-rates" class="text-white">R 0.00</span>
+                                        </div>
+                                        <div class="flex justify-between items-center text-white/40">
+                                            <span>WATER_LEVY</span>
+                                            <span id="res-water-rates" class="text-white">R 0.00</span>
+                                        </div>
+                                        <div class="flex justify-between items-center text-white/40">
+                                            <span>ENERGY_SYNC</span>
+                                            <span id="res-elec-rates" class="text-white">R 0.00</span>
+                                        </div>
+                                        <div
+                                            class="flex justify-between items-center text-white/40 border-t border-white/5 pt-4">
+                                            <span>REFUSE_DISPOSAL</span>
+                                            <span id="res-refuse-rates" class="text-white">R 0.00</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                </section>
+
+                <!-- DEADLINES VIEW -->
+                <!-- DEADLINES VIEW -->
+                <section id="deadlines-view" class="hidden animate-fade-in max-w-4xl mx-auto">
+                    <div class="bg-white rounded-xl shadow-sm border border-slate-200 overflow-hidden">
+                        <div class="p-6 border-b border-slate-200 flex items-center justify-between">
+                            <div>
+                                <h2 class="text-lg font-bold text-navy-900">Tax Calendar</h2>
+                                <p class="text-sm text-slate-500">Key dates for compliance.</p>
+                            </div>
+                            <select id="deadline-year-select"
+                                class="rounded-md border-slate-200 py-1 pl-3 pr-8 text-sm focus:border-sars-green focus:ring-sars-green">
+                                <option value="2026">2026</option>
+                                <option value="2026">2026</option>
+                            </select>
+                        </div>
+                        <div id="deadline-list-container" class="divide-y divide-slate-100">
+                            <!-- Example Item -->
+                            <div class="p-5 flex gap-4 hover:bg-slate-50 transition-colors group">
+                                <div
+                                    class="shrink-0 w-14 h-14 bg-navy-50 rounded-lg flex flex-col items-center justify-center border border-navy-100 group-hover:border-navy-200">
+                                    <span class="text-[10px] font-bold text-navy-600 uppercase">Oct</span>
+                                    <span class="text-xl font-bold text-navy-900">21</span>
+                                </div>
+                                <div>
+                                    <h3
+                                        class="font-bold text-navy-900 text-sm md:text-base group-hover:text-sars-green transition-colors">
+                                        Individual Filing Season</h3>
+                                    <p class="text-sm text-slate-500 mt-0.5">Non-provisional taxpayers filing via
+                                        eFiling.</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div id="deadline-metadata"
+                            class="p-4 bg-slate-50 text-center text-xs text-slate-400 border-t border-slate-100"></div>
+                    </div>
+                </section>
+
+                <!-- OBJECTIONS WIZARD VIEW -->
+                <section id="objections-view" class="hidden animate-fade-in max-w-5xl mx-auto space-y-6">
+                    <!-- Wizard Header -->
+                    <div class="flex justify-between items-center bg-navy-900 text-white p-6 rounded-xl shadow-lg">
+                        <div>
+                            <h2 class="text-xl font-bold">Objection Builder</h2>
+                            <p class="text-slate-300 text-sm">Dispute your municipal property valuation formally.</p>
+                        </div>
+                        <button onclick="PropertyObjections.reset()"
+                            class="text-xs border border-white/20 hover:bg-white/10 px-3 py-1.5 rounded transition">New
+                            Objection</button>
+                    </div>
+
+                    <div id="deadline-tracker-display"></div>
+
+                    <!-- Steps Indicator -->
+                    <div class="stepper-container relative flex justify-between px-4 max-w-2xl mx-auto">
+                        <!-- Line via CSS ::before on container in style.css or manual here -->
+                        <div class="step-item active cursor-pointer flex flex-col items-center gap-2 z-10"
+                            data-step="1">
+                            <div
+                                class="step-circle w-8 h-8 rounded-full bg-slate-200 text-slate-600 flex items-center justify-center font-bold text-sm border-2 border-white ring-2 ring-slate-100 transition-colors">
+                                1</div>
+                            <span
+                                class="step-label text-[10px] font-bold uppercase tracking-wider text-slate-500">Property</span>
+                        </div>
+                        <div class="step-item cursor-pointer flex flex-col items-center gap-2 z-10" data-step="2">
+                            <div
+                                class="step-circle w-8 h-8 rounded-full bg-slate-200 text-slate-600 flex items-center justify-center font-bold text-sm border-2 border-white ring-2 ring-slate-100 transition-colors">
+                                2</div>
+                            <span
+                                class="step-label text-[10px] font-bold uppercase tracking-wider text-slate-500">Valuation</span>
+                        </div>
+                        <div class="step-item cursor-pointer flex flex-col items-center gap-2 z-10" data-step="3">
+                            <div
+                                class="step-circle w-8 h-8 rounded-full bg-slate-200 text-slate-600 flex items-center justify-center font-bold text-sm border-2 border-white ring-2 ring-slate-100 transition-colors">
+                                3</div>
+                            <span
+                                class="step-label text-[10px] font-bold uppercase tracking-wider text-slate-500">Reason</span>
+                        </div>
+                        <div class="step-item cursor-pointer flex flex-col items-center gap-2 z-10" data-step="4">
+                            <div
+                                class="step-circle w-8 h-8 rounded-full bg-slate-200 text-slate-600 flex items-center justify-center font-bold text-sm border-2 border-white ring-2 ring-slate-100 transition-colors">
+                                4</div>
+                            <span
+                                class="step-label text-[10px] font-bold uppercase tracking-wider text-slate-500">Review</span>
+                        </div>
+                    </div>
+
+                    <!-- Step 1: ITR12 Primary Declaration -->
+                    <div id="step-1" class="step-content active glass-node p-8 relative overflow-hidden space-y-8">
+                        <div class="scan-line opacity-10"></div>
+                        <h3
+                            class="text-[12px] font-bold uppercase tracking-[0.3em] text-white border-b border-white/10 pb-4">
+                            Primary Income Declaration</h3>
+
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                            <div class="space-y-3">
+                                <label class="text-[9px] uppercase tracking-widest text-slate font-bold">Annual Taxable
+                                    Income (R)</label>
+                                <input
+                                    class="w-full bg-tech-gray border border-white/10 p-4 text-white text-lg font-mono focus:border-white transition-colors outline-none"
+                                    id="itr12-income" placeholder="0.00" type="number" />
+                            </div>
+                            <div class="space-y-3">
+                                <label class="text-[9px] uppercase tracking-widest text-cyan-400 font-bold">Two-Pot
+                                    Savings Withdrawal (R)</label>
+                                <div class="relative">
+                                    <input
+                                        class="w-full bg-tech-gray border border-cyan-500/30 p-4 text-white text-lg font-mono focus:border-cyan-500 transition-colors outline-none"
+                                        id="itr12-twopot" placeholder="0.00" type="number" />
+                                    <div
+                                        class="absolute top-0 right-0 p-1 bg-cyan-500 text-[6px] text-black font-bold uppercase tracking-widest">
+                                        2026_FEATURE</div>
+                                </div>
+                            </div>
+                            <div class="space-y-3">
+                                <label class="text-[9px] uppercase tracking-widest text-slate font-bold">Medical
+                                    Dependencies</label>
+                                <input
+                                    class="w-full bg-tech-gray border border-white/10 p-4 text-white text-lg font-mono focus:border-white transition-colors outline-none"
+                                    id="itr12-medical" placeholder="0" type="number" />
+                            </div>
+                            <div class="space-y-3">
+                                <label
+                                    class="text-[9px] uppercase tracking-widest text-slate font-bold">Retirement/Pension
+                                    (R)</label>
+                                <input
+                                    class="w-full bg-tech-gray border border-white/10 p-4 text-white text-lg font-mono focus:border-white transition-colors outline-none"
+                                    id="itr12-pension" placeholder="0.00" type="number" />
+                            </div>
+                        </div>
+
+                        <!-- SCREENING QUESTIONS (Progressive Disclosure) -->
+                        <div class="border-t border-white/10 pt-8 mt-4 space-y-6">
+                            <h4 class="text-[10px] font-bold tracking-[0.3em] uppercase text-white/60">Screening
+                                Protocol // AIS-D</h4>
+                            <div class="flex flex-col gap-4">
+                                <label class="flex items-center gap-4 cursor-pointer group">
+                                    <input type="checkbox" id="screen-crypto"
+                                        class="w-4 h-4 bg-black border-white/20 text-white rounded-none focus:ring-0" />
+                                    <span
+                                        class="text-[10px] uppercase tracking-widest text-slate group-hover:text-white">Did
+                                        you trade Crypto Assets?</span>
+                                </label>
+                                <label class="flex items-center gap-4 cursor-pointer group">
+                                    <input type="checkbox" id="screen-foreign"
+                                        class="w-4 h-4 bg-black border-white/20 text-white rounded-none focus:ring-0" />
+                                    <span
+                                        class="text-[10px] uppercase tracking-widest text-slate group-hover:text-white">Do
+                                        you have foreign employment income?</span>
+                                </label>
+                            </div>
+                        </div>
+
+                        <div class="mt-8 flex justify-end">
+                            <button onclick="PropertyObjections.nextStep()"
+                                class="bg-white text-black px-10 py-4 text-[10px] font-bold uppercase tracking-[0.4em] hover:invert transition-all">Next:
+                                Assessment &rarr;</button>
+                        </div>
+                    </div>
+
+                    <!-- Step 2: Values -->
+                    <div id="step-2"
+                        class="step-content hidden bg-white p-6 rounded-xl border border-slate-200 shadow-sm">
+                        <h3 class="font-bold text-lg mb-4 text-navy-900 border-b border-slate-100 pb-2">Valuation
+                            Details</h3>
+                        <p class="text-sm text-slate-500 mb-6">Enter the values from your official notice or rates bill.
+                        </p>
+
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                            <div>
+                                <label class="block text-xs font-bold uppercase text-slate-500 mb-1">Account
+                                    Number</label>
+                                <div class="flex gap-2">
+                                    <input type="text" id="obj-acc-num" class="sars-input"
+                                        placeholder="Municipal Account #">
+                                    <button onclick="PropertyObjections.checkRollValue()"
+                                        class="px-4 py-2 bg-slate-100 text-slate-600 font-bold text-xs rounded border border-slate-200 hover:bg-slate-200 uppercase tracking-wide">Verify</button>
+                                </div>
+                            </div>
+                            <div>
+                                <label class="block text-xs font-bold uppercase text-slate-500 mb-1">Valuation
+                                    Date</label>
+                                <input type="date" id="obj-date-val" class="sars-input" value="2023-07-01">
+                            </div>
+                            <div>
+                                <label class="block text-xs font-bold uppercase text-slate-500 mb-1">Current Municipal
+                                    Value (R)</label>
+                                <input type="number" id="obj-current-val" class="sars-input" placeholder="e.g. 2500000">
+                            </div>
+                            <div>
+                                <label class="block text-xs font-bold uppercase text-slate-500 mb-1">Your Argued Value
+                                    (R)</label>
+                                <input type="number" id="obj-argued-val"
+                                    class="sars-input border-sars-green focus:ring-sars-green"
+                                    placeholder="e.g. 2100000">
+                            </div>
+                        </div>
+                        <div class="mt-8 flex justify-between">
+                            <button onclick="PropertyObjections.prevStep()"
+                                class="text-slate-500 font-medium hover:text-navy-900">&larr; Back</button>
+                            <button onclick="PropertyObjections.nextStep()" class="btn-primary">Next: Motivation
+                                &rarr;</button>
+                        </div>
+                    </div>
+
+                    <!-- Step 3: Motivation -->
+                    <div id="step-3"
+                        class="step-content hidden bg-white p-6 rounded-xl border border-slate-200 shadow-sm">
+                        <h3 class="font-bold text-lg mb-4 text-navy-900 border-b border-slate-100 pb-2">Reasoning</h3>
+
+                        <div class="space-y-6">
+                            <div>
+                                <label class="block text-xs font-bold uppercase text-slate-500 mb-1">Primary
+                                    Reason</label>
+                                <select id="obj-reason" class="sars-input">
+                                    <option value="Incorrect Value">Market Value is Lower</option>
+                                    <option value="Incorrect Category">Incorrect Category (e.g. Business vs Res)
+                                    </option>
+                                    <option value="Incorrect Extent">Incorrect Size/Eztent</option>
+                                    <option value="Omission">Property Omitted</option>
+                                </select>
+                            </div>
+                            <div>
+                                <label class="block text-xs font-bold uppercase text-slate-500 mb-1">Detailed
+                                    Motivation</label>
+                                <textarea id="obj-motivation" class="sars-input h-32 resize-none"
+                                    placeholder="Explain why the value is wrong. Reference specific comparable sales or physical defects..."></textarea>
+                            </div>
+
+                            <div>
+                                <label class="block text-xs font-bold uppercase text-slate-500 mb-3">Evidence Attached
+                                    (Check all that apply)</label>
+                                <div class="flex flex-col sm:flex-row gap-4">
+                                    <label
+                                        class="flex items-center gap-2 p-3 border border-slate-200 rounded-lg cursor-pointer hover:bg-slate-50">
+                                        <input type="checkbox" id="ev-sales" class="accent-sars-green w-4 h-4">
+                                        <span class="text-sm font-medium">Comparable Sales</span>
+                                    </label>
+                                    <label
+                                        class="flex items-center gap-2 p-3 border border-slate-200 rounded-lg cursor-pointer hover:bg-slate-50">
+                                        <input type="checkbox" id="ev-photos" class="accent-sars-green w-4 h-4">
+                                        <span class="text-sm font-medium">Photos of Defects</span>
+                                    </label>
+                                    <label
+                                        class="flex items-center gap-2 p-3 border border-slate-200 rounded-lg cursor-pointer hover:bg-slate-50">
+                                        <input type="checkbox" id="ev-val-report" class="accent-sars-green w-4 h-4">
+                                        <span class="text-sm font-medium">Valuation Report</span>
+                                    </label>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="mt-8 flex justify-between">
+                            <button onclick="PropertyObjections.prevStep()"
+                                class="text-slate-500 font-medium hover:text-navy-900">&larr; Back</button>
+                            <button onclick="PropertyObjections.nextStep(); PropertyObjections.generatePreview();"
+                                class="btn-primary">Next: Preview &rarr;</button>
+                        </div>
+                    </div>
+
+                    <!-- Step 4: Preview -->
+                    <div id="step-4"
+                        class="step-content hidden bg-white p-6 rounded-xl border border-slate-200 shadow-sm">
+                        <h3 class="font-bold text-lg mb-4 text-navy-900 border-b border-slate-100 pb-2">Review & Submit
+                        </h3>
+
+                        <div id="obj-preview-container"
+                            class="bg-slate-50 p-6 rounded border border-slate-200 font-mono text-sm text-slate-700 whitespace-pre-wrap mb-6">
+                        </div>
+
+                        <div id="pro-handoff-container" class="hidden mb-6"></div>
+
+                        <div
+                            class="flex gap-4 items-start bg-indigo-50 p-4 rounded-lg border border-indigo-100 text-indigo-900 text-sm">
+                            <span class="text-xl">⚖️</span>
+                            <p>By submitting, you declare that all information provided is true and correct. This system
+                                generates a draft pack; actual submission must be done via official municipal channels.
+                            </p>
+                        </div>
+
+                        <div class="mt-8 flex justify-between items-center">
+                            <button onclick="PropertyObjections.prevStep()"
+                                class="text-slate-500 font-medium hover:text-navy-900">&larr; Back to Edit</button>
+                            <button onclick="PropertyObjections.submitCase()"
+                                class="btn-primary bg-navy-900 hover:bg-navy-800 ring-offset-2 ring-navy-900">GENERATE
+                                LEGAL PACK</button>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- FILING GUIDE VIEW (SARS ITR12 WALKTHROUGH) -->
+                <section id="docs-view" class="hidden animate-fade-in max-w-5xl mx-auto space-y-8">
+                    <!-- Header -->
+                    <div class="pb-6 border-b border-white/10">
+                        <div class="flex items-center gap-3 mb-3">
+                            <span class="material-symbols-outlined text-white opacity-60">assignment</span>
+                            <h2 class="text-sm font-bold uppercase tracking-[0.3em] text-white">Filing Guide // SARS
+                                2026/27</h2>
+                        </div>
+                        <p class="text-[9px] text-slate uppercase tracking-widest font-mono leading-relaxed">
+                            Individual Tax Return — Step-by-step compliance protocol for the current filing season.
+                        </p>
+                    </div>
+
+                    <!-- Progress Indicator -->
+                    <div class="glass-node p-4 flex items-center gap-3 bg-black/40">
+                        <span class="text-[8px] font-bold text-slate uppercase tracking-widest">Progress:</span>
+                        <div class="flex-1 h-1 bg-white/10 rounded-full overflow-hidden">
+                            <div id="filing-progress-bar" class="h-full bg-white/60 rounded-full transition-all"
+                                style="width: 0%"></div>
+                        </div>
+                        <span id="filing-progress-label" class="text-[9px] font-mono text-white/60">0 / 8</span>
+                    </div>
+
+                    <!-- Vertical Stepper -->
+                    <div id="filing-guide-stepper" class="filing-stepper space-y-0">
+
+                        <!-- Step 1 -->
+                        <div class="filing-step" data-step="1">
+                            <div class="filing-step-header" onclick="FilingGuide.toggle(1)">
+                                <div class="filing-step-marker">
+                                    <span class="filing-step-num">01</span>
+                                    <div class="filing-step-line"></div>
+                                </div>
+                                <div class="filing-step-title">
+                                    <h3>Registration & Access</h3>
+                                    <p class="filing-step-subtitle">eFiling / MobiApp setup</p>
+                                </div>
+                                <span class="material-symbols-outlined filing-step-chevron">expand_more</span>
+                            </div>
+                            <div class="filing-step-content">
+                                <div class="filing-step-body">
+                                    <p>Ensure you are registered for <strong>SARS eFiling</strong> or have downloaded
+                                        the <strong>SARS MobiApp</strong>.</p>
+                                    <div class="filing-checklist">
+                                        <label class="filing-check-item" onclick="FilingGuide.toggleCheck(event)">
+                                            <input type="checkbox"> <span>Register / log in at
+                                                <strong>www.sarsefiling.co.za</strong></span>
+                                        </label>
+                                        <label class="filing-check-item" onclick="FilingGuide.toggleCheck(event)">
+                                            <input type="checkbox"> <span>Confirm contact details (email & cellphone)
+                                                are current</span>
+                                        </label>
+                                        <label class="filing-check-item" onclick="FilingGuide.toggleCheck(event)">
+                                            <input type="checkbox"> <span>Verify banking details for refund — account
+                                                must be in your name</span>
+                                        </label>
+                                    </div>
+                                    <div class="filing-tip">
+                                        <span class="material-symbols-outlined">tips_and_updates</span>
+                                        <span>Banking detail mismatches are the #1 cause of refund delays. Update before
+                                            filing.</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Step 2 -->
+                        <div class="filing-step" data-step="2">
+                            <div class="filing-step-header" onclick="FilingGuide.toggle(2)">
+                                <div class="filing-step-marker">
+                                    <span class="filing-step-num">02</span>
+                                    <div class="filing-step-line"></div>
+                                </div>
+                                <div class="filing-step-title">
+                                    <h3>Document Preparation</h3>
+                                    <p class="filing-step-subtitle">Gather third-party data</p>
+                                </div>
+                                <span class="material-symbols-outlined filing-step-chevron">expand_more</span>
+                            </div>
+                            <div class="filing-step-content">
+                                <div class="filing-step-body">
+                                    <p>Gather all necessary <strong>"Third-Party Data"</strong> documents issued by
+                                        employers, medical aids, and financial institutions.</p>
+                                    <div class="filing-checklist">
+                                        <label class="filing-check-item" onclick="FilingGuide.toggleCheck(event)">
+                                            <input type="checkbox"> <span><strong>IRP5 / IT3(a)</strong> — Employee tax
+                                                certificate from employer</span>
+                                        </label>
+                                        <label class="filing-check-item" onclick="FilingGuide.toggleCheck(event)">
+                                            <input type="checkbox"> <span><strong>Medical Aid</strong> tax certificate
+                                                (Section 6A / 6B credits)</span>
+                                        </label>
+                                        <label class="filing-check-item" onclick="FilingGuide.toggleCheck(event)">
+                                            <input type="checkbox"> <span><strong>Retirement Annuity (RA)</strong>
+                                                certificate — Section 11F deduction</span>
+                                        </label>
+                                        <label class="filing-check-item" onclick="FilingGuide.toggleCheck(event)">
+                                            <input type="checkbox"> <span><strong>IT3(b)</strong> — Investment income
+                                                (interest, dividends)</span>
+                                        </label>
+                                        <label class="filing-check-item" onclick="FilingGuide.toggleCheck(event)">
+                                            <input type="checkbox"> <span><strong>Travel logbook</strong> (if claiming
+                                                vehicle allowance)</span>
+                                        </label>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Step 3 -->
+                        <div class="filing-step" data-step="3">
+                            <div class="filing-step-header" onclick="FilingGuide.toggle(3)">
+                                <div class="filing-step-marker">
+                                    <span class="filing-step-num">03</span>
+                                    <div class="filing-step-line"></div>
+                                </div>
+                                <div class="filing-step-title">
+                                    <h3>The Auto-Assessment Check</h3>
+                                    <p class="filing-step-subtitle">ITA34 review</p>
+                                </div>
+                                <span class="material-symbols-outlined filing-step-chevron">expand_more</span>
+                            </div>
+                            <div class="filing-step-content">
+                                <div class="filing-step-body">
+                                    <p>Check if SARS has <strong>auto-assessed</strong> you. If you agree with the
+                                        ITA34, you do <strong>not</strong> need to file.</p>
+                                    <div class="filing-decision-box">
+                                        <div class="filing-decision">
+                                            <span class="material-symbols-outlined">check_circle</span>
+                                            <div>
+                                                <strong>Agree with auto-assessment?</strong>
+                                                <p>No action needed — SARS has filed on your behalf.</p>
+                                            </div>
+                                        </div>
+                                        <div class="filing-decision">
+                                            <span class="material-symbols-outlined">edit</span>
+                                            <div>
+                                                <strong>Disagree or have additional deductions?</strong>
+                                                <p>Click <strong>"Edit Return"</strong> on eFiling to amend your ITR12
+                                                    before the deadline.</p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="filing-tip">
+                                        <span class="material-symbols-outlined">tips_and_updates</span>
+                                        <span>Common reasons to edit: home office deductions, travel claims, medical
+                                            excess, or omitted RA contributions.</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Step 4 -->
+                        <div class="filing-step" data-step="4">
+                            <div class="filing-step-header" onclick="FilingGuide.toggle(4)">
+                                <div class="filing-step-marker">
+                                    <span class="filing-step-num">04</span>
+                                    <div class="filing-step-line"></div>
+                                </div>
+                                <div class="filing-step-title">
+                                    <h3>Completing the ITR12 Wizard</h3>
+                                    <p class="filing-step-subtitle">Return sections & wizard questions</p>
+                                </div>
+                                <span class="material-symbols-outlined filing-step-chevron">expand_more</span>
+                            </div>
+                            <div class="filing-step-content">
+                                <div class="filing-step-body">
+                                    <p>If not auto-assessed, open your <strong>ITR12 return</strong> on eFiling. Answer
+                                        the <strong>"Wizard"</strong> questions accurately.</p>
+                                    <p>The wizard determines which return sections are enabled:</p>
+                                    <div class="filing-grid">
+                                        <div class="filing-grid-item">
+                                            <span class="material-symbols-outlined">home</span>
+                                            <span>Rental Income</span>
+                                        </div>
+                                        <div class="filing-grid-item">
+                                            <span class="material-symbols-outlined">flight</span>
+                                            <span>Foreign Dividends</span>
+                                        </div>
+                                        <div class="filing-grid-item">
+                                            <span class="material-symbols-outlined">directions_car</span>
+                                            <span>Travel Allowance</span>
+                                        </div>
+                                        <div class="filing-grid-item">
+                                            <span class="material-symbols-outlined">savings</span>
+                                            <span>Retirement / Two-Pot</span>
+                                        </div>
+                                        <div class="filing-grid-item">
+                                            <span class="material-symbols-outlined">trending_up</span>
+                                            <span>Capital Gains</span>
+                                        </div>
+                                        <div class="filing-grid-item">
+                                            <span class="material-symbols-outlined">laptop</span>
+                                            <span>Home Office</span>
+                                        </div>
+                                    </div>
+                                    <div class="filing-tip">
+                                        <span class="material-symbols-outlined">warning</span>
+                                        <span>Incorrect wizard answers may hide required sections. Review each question
+                                            carefully.</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Step 5 -->
+                        <div class="filing-step" data-step="5">
+                            <div class="filing-step-header" onclick="FilingGuide.toggle(5)">
+                                <div class="filing-step-marker">
+                                    <span class="filing-step-num">05</span>
+                                    <div class="filing-step-line"></div>
+                                </div>
+                                <div class="filing-step-title">
+                                    <h3>Deductions & Logbooks</h3>
+                                    <p class="filing-step-subtitle">Capture allowable deductions</p>
+                                </div>
+                                <span class="material-symbols-outlined filing-step-chevron">expand_more</span>
+                            </div>
+                            <div class="filing-step-content">
+                                <div class="filing-step-body">
+                                    <p>Capture your <strong>deductions</strong>. If claiming for a vehicle, ensure your
+                                        logbook is in the correct SARS format.</p>
+                                    <div class="filing-logbook-spec">
+                                        <h4>SARS Logbook Requirements:</h4>
+                                        <ul>
+                                            <li><strong>Opening odometer</strong> reading (1 March)</li>
+                                            <li><strong>Closing odometer</strong> reading (28/29 February)</li>
+                                            <li><strong>For each trip:</strong> date, destination, km reading, business
+                                                vs. private</li>
+                                            <li><strong>Total business km</strong> and <strong>total private km</strong>
+                                            </li>
+                                        </ul>
+                                    </div>
+                                    <div class="filing-tip">
+                                        <span class="material-symbols-outlined">tips_and_updates</span>
+                                        <span>Section 11F: RA contributions are deductible up to 27.5% of taxable income
+                                            (max R350,000 p.a.).</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Step 6 -->
+                        <div class="filing-step" data-step="6">
+                            <div class="filing-step-header" onclick="FilingGuide.toggle(6)">
+                                <div class="filing-step-marker">
+                                    <span class="filing-step-num">06</span>
+                                    <div class="filing-step-line"></div>
+                                </div>
+                                <div class="filing-step-title">
+                                    <h3>Calculation & Submission</h3>
+                                    <p class="filing-step-subtitle">Calculate, review, file</p>
+                                </div>
+                                <span class="material-symbols-outlined filing-step-chevron">expand_more</span>
+                            </div>
+                            <div class="filing-step-content">
+                                <div class="filing-step-body">
+                                    <p>Click <strong>"Calculate"</strong> to preview your estimated assessment. Review
+                                        the amounts carefully.</p>
+                                    <div class="filing-action-flow">
+                                        <div class="filing-action-step">
+                                            <span class="filing-action-num">1</span>
+                                            <span>Click <strong>Calculate</strong> to see estimated tax</span>
+                                        </div>
+                                        <div class="filing-action-arrow">→</div>
+                                        <div class="filing-action-step">
+                                            <span class="filing-action-num">2</span>
+                                            <span>Review amounts and confirm</span>
+                                        </div>
+                                        <div class="filing-action-arrow">→</div>
+                                        <div class="filing-action-step">
+                                            <span class="filing-action-num">3</span>
+                                            <span>Click <strong>File</strong> to submit to SARS</span>
+                                        </div>
+                                    </div>
+                                    <div class="filing-tip">
+                                        <span class="material-symbols-outlined">warning</span>
+                                        <span>Once filed, the return is submitted to SARS. Amendments can still be
+                                            requested later if needed.</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Step 7 -->
+                        <div class="filing-step" data-step="7">
+                            <div class="filing-step-header" onclick="FilingGuide.toggle(7)">
+                                <div class="filing-step-marker">
+                                    <span class="filing-step-num">07</span>
+                                    <div class="filing-step-line"></div>
+                                </div>
+                                <div class="filing-step-title">
+                                    <h3>Supporting Documents</h3>
+                                    <p class="filing-step-subtitle">Verification & upload</p>
+                                </div>
+                                <span class="material-symbols-outlined filing-step-chevron">expand_more</span>
+                            </div>
+                            <div class="filing-step-content">
+                                <div class="filing-step-body">
+                                    <p>Monitor your eFiling inbox. If your return is <strong>"Selected for
+                                            Verification"</strong>, you must upload supporting documents.</p>
+                                    <div class="filing-alert">
+                                        <span class="material-symbols-outlined">schedule</span>
+                                        <div>
+                                            <strong>21-day deadline</strong>
+                                            <p>You have 21 business days to upload the requested documents. Failure to
+                                                respond may result in an estimated assessment.</p>
+                                        </div>
+                                    </div>
+                                    <div class="filing-checklist">
+                                        <label class="filing-check-item" onclick="FilingGuide.toggleCheck(event)">
+                                            <input type="checkbox"> <span>Upload IRP5 / IT3(a) certificates</span>
+                                        </label>
+                                        <label class="filing-check-item" onclick="FilingGuide.toggleCheck(event)">
+                                            <input type="checkbox"> <span>Upload logbook (if travel claimed)</span>
+                                        </label>
+                                        <label class="filing-check-item" onclick="FilingGuide.toggleCheck(event)">
+                                            <input type="checkbox"> <span>Upload medical aid and RA certificates</span>
+                                        </label>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Step 8 -->
+                        <div class="filing-step" data-step="8">
+                            <div class="filing-step-header" onclick="FilingGuide.toggle(8)">
+                                <div class="filing-step-marker">
+                                    <span class="filing-step-num">08</span>
+                                    <div class="filing-step-line"></div>
+                                </div>
+                                <div class="filing-step-title">
+                                    <h3>Final Assessment</h3>
+                                    <p class="filing-step-subtitle">ITA34 & refund timeline</p>
+                                </div>
+                                <span class="material-symbols-outlined filing-step-chevron">expand_more</span>
+                            </div>
+                            <div class="filing-step-content">
+                                <div class="filing-step-body">
+                                    <p>Once SARS processes your return, you'll receive your <strong>ITA34</strong>
+                                        (Notice of Assessment).</p>
+                                    <div class="filing-timeline">
+                                        <div class="filing-timeline-item">
+                                            <span class="filing-timeline-dot active"></span>
+                                            <div>
+                                                <strong>Return Filed</strong>
+                                                <p>Submitted to SARS for processing</p>
+                                            </div>
+                                        </div>
+                                        <div class="filing-timeline-item">
+                                            <span class="filing-timeline-dot"></span>
+                                            <div>
+                                                <strong>Assessment Received</strong>
+                                                <p>ITA34 issued — check eFiling</p>
+                                            </div>
+                                        </div>
+                                        <div class="filing-timeline-item">
+                                            <span class="filing-timeline-dot"></span>
+                                            <div>
+                                                <strong>Refund Processed</strong>
+                                                <p>Typically <strong>72 hours</strong> after assessment (no audits
+                                                    pending)</p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="filing-tip">
+                                        <span class="material-symbols-outlined">tips_and_updates</span>
+                                        <span>If you owe SARS, payment is due immediately. Set up a payment plan via
+                                            eFiling if needed.</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                    </div>
+
+                    <!-- Footer -->
+                    <div class="glass-node p-4 bg-black/40 text-center">
+                        <p class="text-[8px] text-slate uppercase tracking-widest font-mono">
+                            Source: SARS Individual Tax Filing Guide 2026/2027 • Income Tax Act No. 58 of 1962
+                        </p>
+                    </div>
+                </section>
+
+                <!-- MONITOR VIEW (REAL-TIME ASSET TRACKER) -->
+                <section id="monitor-view" class="hidden animate-fade-in max-w-4xl mx-auto space-y-8">
+                    <div class="flex justify-between items-center border-b border-white/10 pb-6">
+                        <div class="space-y-2">
+                            <h2 class="text-sm font-bold uppercase tracking-[0.3em] text-white">Asset Surveillance</h2>
+                            <p class="text-[8px] text-slate uppercase tracking-widest font-mono">
+                                REAL-TIME_VALUATION_SYNC</p>
+                        </div>
+                        <button onclick="PropertyMonitor.addPropertyPrompt()"
+                            class="border border-white/20 text-white px-6 py-3 text-[9px] font-bold uppercase tracking-widest hover:bg-white/5 transition-all">
+                            REGISTER_ASSET
+                        </button>
+                    </div>
+
+                    <div id="monitor-full-list" class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        <!-- Monitor Cards Injected Here -->
+                    </div>
+                </section>
+
+                <!-- SETTINGS VIEW (SYSTEM_CORE) -->
+                <!-- REGISTRATION VIEW -->
+                <section id="register-view" class="hidden animate-fade-in">
+                    <div class="min-h-screen flex items-center justify-center px-4 py-12">
+                        <div class="glass-node p-10 max-w-md w-full space-y-8">
+                            <!-- Header -->
+                            <div class="text-center space-y-4">
+                                <h1 class="text-3xl font-bold text-white tracking-tight">Create Account</h1>
+                                <p class="text-slate text-sm">Join TaxEase to access personalized tax assistance</p>
+                            </div>
+
+                            <!-- Registration Form -->
+                            <form id="register-form" class="space-y-6">
+                                <div class="space-y-4">
+                                    <!-- Full Name -->
+                                    <div>
+                                        <label class="block text-xs font-medium text-slate uppercase tracking-wider mb-2">Full Name</label>
+                                        <input type="text" id="register-name" required
+                                            class="w-full bg-black/50 border border-white/20 rounded-lg px-4 py-3 text-white text-sm focus:border-white/40 focus:outline-none transition-colors"
+                                            placeholder="John Doe">
+                                    </div>
+
+                                    <!-- Email -->
+                                    <div>
+                                        <label class="block text-xs font-medium text-slate uppercase tracking-wider mb-2">Email Address</label>
+                                        <input type="email" id="register-email" required
+                                            class="w-full bg-black/50 border border-white/20 rounded-lg px-4 py-3 text-white text-sm focus:border-white/40 focus:outline-none transition-colors"
+                                            placeholder="john@example.com">
+                                    </div>
+
+                                    <!-- Password -->
+                                    <div>
+                                        <label class="block text-xs font-medium text-slate uppercase tracking-wider mb-2">Password</label>
+                                        <input type="password" id="register-password" required
+                                            class="w-full bg-black/50 border border-white/20 rounded-lg px-4 py-3 text-white text-sm focus:border-white/40 focus:outline-none transition-colors"
+                                            placeholder="Min. 8 characters">
+                                        <p class="text-xs text-slate/60 mt-2">Must be at least 8 characters with letters and numbers</p>
+                                    </div>
+
+                                    <!-- Confirm Password -->
+                                    <div>
+                                        <label class="block text-xs font-medium text-slate uppercase tracking-wider mb-2">Confirm Password</label>
+                                        <input type="password" id="register-password-confirm" required
+                                            class="w-full bg-black/50 border border-white/20 rounded-lg px-4 py-3 text-white text-sm focus:border-white/40 focus:outline-none transition-colors"
+                                            placeholder="Re-enter password">
+                                    </div>
+                                </div>
+
+                                <!-- Error Message -->
+                                <div id="register-error" class="hidden bg-red-500/10 border border-red-500/30 rounded-lg p-4 text-sm text-red-400">
+                                </div>
+
+                                <!-- Success Message -->
+                                <div id="register-success" class="hidden bg-green-500/10 border border-green-500/30 rounded-lg p-4 text-sm text-green-400">
+                                </div>
+
+                                <!-- Submit Button -->
+                                <button type="submit" id="register-submit-btn"
+                                    class="w-full bg-white text-black font-medium py-3 rounded-lg hover:bg-white/90 transition-all duration-200">
+                                    Create Account
+                                </button>
+                            </form>
+
+                            <!-- Login Link -->
+                            <div class="text-center pt-4 border-t border-white/10">
+                                <p class="text-sm text-slate">
+                                    Already have an account?
+                                    <a href="#login" class="text-white hover:underline font-medium">Sign In</a>
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- LOGIN VIEW -->
+                <section id="login-view" class="hidden animate-fade-in">
+                    <div class="min-h-screen flex items-center justify-center px-4 py-12">
+                        <div class="glass-node p-10 max-w-md w-full space-y-8">
+                            <!-- Header -->
+                            <div class="text-center space-y-4">
+                                <h1 class="text-3xl font-bold text-white tracking-tight">Welcome Back</h1>
+                                <p class="text-slate text-sm">Sign in to your TaxEase account</p>
+                            </div>
+
+                            <!-- Login Form -->
+                            <form id="login-form" class="space-y-6">
+                                <div class="space-y-4">
+                                    <!-- Email -->
+                                    <div>
+                                        <label class="block text-xs font-medium text-slate uppercase tracking-wider mb-2">Email Address</label>
+                                        <input type="email" id="login-email" required
+                                            class="w-full bg-black/50 border border-white/20 rounded-lg px-4 py-3 text-white text-sm focus:border-white/40 focus:outline-none transition-colors"
+                                            placeholder="john@example.com">
+                                    </div>
+
+                                    <!-- Password -->
+                                    <div>
+                                        <label class="block text-xs font-medium text-slate uppercase tracking-wider mb-2">Password</label>
+                                        <input type="password" id="login-password" required
+                                            class="w-full bg-black/50 border border-white/20 rounded-lg px-4 py-3 text-white text-sm focus:border-white/40 focus:outline-none transition-colors"
+                                            placeholder="Enter your password">
+                                    </div>
+                                </div>
+
+                                <!-- Remember Me & Forgot Password -->
+                                <div class="flex items-center justify-between text-sm">
+                                    <label class="flex items-center gap-2 text-slate cursor-pointer">
+                                        <input type="checkbox" id="login-remember" class="rounded bg-black/50 border-white/20">
+                                        <span>Remember me</span>
+                                    </label>
+                                    <a href="#" class="text-white hover:underline">Forgot password?</a>
+                                </div>
+
+                                <!-- Error Message -->
+                                <div id="login-error" class="hidden bg-red-500/10 border border-red-500/30 rounded-lg p-4 text-sm text-red-400">
+                                </div>
+
+                                <!-- Submit Button -->
+                                <button type="submit" id="login-submit-btn"
+                                    class="w-full bg-white text-black font-medium py-3 rounded-lg hover:bg-white/90 transition-all duration-200">
+                                    Sign In
+                                </button>
+                            </form>
+
+                            <!-- Register Link -->
+                            <div class="text-center pt-4 border-t border-white/10">
+                                <p class="text-sm text-slate">
+                                    Don't have an account?
+                                    <a href="#register" class="text-white hover:underline font-medium">Create Account</a>
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- EMAIL VERIFICATION VIEW -->
+                <section id="verify-email-view" class="hidden animate-fade-in">
+                    <div class="min-h-screen flex items-center justify-center px-4 py-12">
+                        <div class="glass-node p-10 max-w-md w-full space-y-8 text-center">
+                            <div class="w-16 h-16 bg-white/10 rounded-full flex items-center justify-center mx-auto">
+                                <span class="material-symbols-outlined text-white text-3xl">mark_email_unread</span>
+                            </div>
+
+                            <div class="space-y-4">
+                                <h1 class="text-2xl font-bold text-white tracking-tight">Verify Your Email</h1>
+                                <p class="text-slate text-sm">
+                                    We've sent a verification link to <span id="verify-email-address" class="text-white font-medium"></span>
+                                </p>
+                                <p class="text-slate text-sm">
+                                    Please check your inbox and click the verification link to activate your account.
+                                </p>
+                            </div>
+
+                            <div class="pt-6 space-y-4">
+                                <button id="resend-verification-btn"
+                                    class="w-full bg-white/10 text-white font-medium py-3 rounded-lg hover:bg-white/20 transition-all duration-200">
+                                    Resend Verification Email
+                                </button>
+                                <a href="#login" class="block text-sm text-slate hover:text-white transition-colors">
+                                    Back to Login
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <section id="settings-view" class="hidden animate-fade-in max-w-2xl mx-auto">
+                    <div class="glass-node p-10 space-y-10">
+                        <div class="flex items-center gap-4 border-b border-white/10 pb-6">
+                            <span class="material-symbols-outlined text-white opacity-40">settings</span>
+                            <h2 class="text-sm font-bold uppercase tracking-[0.3em] text-white">System Config // CORE
+                            </h2>
+                        </div>
+
+                        <div class="space-y-4">
+                            <label class="block text-[8px] font-bold text-slate uppercase tracking-widest">Active Tax
+                                Dimension (Year)</label>
+                            <select id="setting-tax-year"
+                                class="block w-full bg-transparent border-[0.5px] border-white/20 rounded-none py-4 px-6 text-[11px] font-mono text-white focus:border-white focus:ring-0">
+                                <option value="2025" class="bg-black">2025 (P_2024_03 - P_2025_02)</option>
+                                <option value="2024" class="bg-black">2024 (P_2023_03 - P_2024_02)</option>
+                                <option value="2026" class="bg-black">2026 (PROVISIONAL_BETA)</option>
+                            </select>
+                            <p class="text-[8px] text-slate/60 uppercase tracking-widest font-mono pt-2">Warning: Shift
+                                in dimension alters all calculation protocols.</p>
+                        </div>
+
+                        <div class="pt-10 border-t border-white/5">
+                            <button id="new-chat-btn-settings"
+                                class="text-red-500 text-[10px] font-bold uppercase tracking-[0.3em] hover:text-red-400 transition-all flex items-center gap-2">
+                                <span class="material-symbols-outlined text-sm">dangerous</span>
+                                WIPE_LOG_HISTORY
+                            </button>
+                        </div>
+                    </div>
+                </section>
+
+            </div>
+    </main>
+    </div>
+
+    <!-- SCRIPTS -->
+    <script src="auth.js"></script>
+    <script src="tax-engine.js"></script>
+    <script src="statutory-map.js"></script>
+    <script src="tax-advisor.js"></script>
+    <script src="orchestrator.js"></script>
+    <script src="app.js"></script>
+    <script>
+        // UI INTERACTION LOGIC
+
+        const sidebar = document.getElementById('main-sidebar');
+        const overlay = document.getElementById('mobile-overlay');
+        const body = document.body;
+
+        function toggleMobileMenu() {
+            const isClosed = sidebar.classList.contains('-translate-x-full');
+            const hamburgerIcon = document.querySelector('#mobile-hamburger .material-symbols-outlined');
+
+            if (isClosed) {
+                // OPEN — expand sidebar to w-64 on mobile so labels are visible
+                sidebar.classList.remove('-translate-x-full');
+                sidebar.classList.remove('w-12');
+                sidebar.classList.add('w-64');
+                sidebar.classList.add('sidebar-open');
+                overlay.classList.remove('hidden');
+                if (hamburgerIcon) hamburgerIcon.textContent = 'close';
+                setTimeout(() => {
+                    overlay.classList.remove('opacity-0');
+                }, 10);
+                body.classList.add('overflow-hidden');
+            } else {
+                // CLOSE — reset sidebar width
+                sidebar.classList.add('-translate-x-full');
+                sidebar.classList.remove('w-64');
+                sidebar.classList.add('w-12');
+                sidebar.classList.remove('sidebar-open');
+                overlay.classList.add('opacity-0');
+                if (hamburgerIcon) hamburgerIcon.textContent = 'menu';
+                setTimeout(() => {
+                    overlay.classList.add('hidden');
+                }, 300);
+                body.classList.remove('overflow-hidden');
+            }
+        }
+
+        // Close menu when clicking a link on mobile
+        function toggleMobileMenuIfMobile() {
+            if (window.innerWidth < 1024) {
+                toggleMobileMenu();
+            }
+        }
+
+        // Handle URL Hash changes to update view visibility
+        // (Delegates to app.js updateViewFromHash usually, but ensuring UI state is correct)
+        window.addEventListener('hashchange', () => {
+            // Optional: Scroll to top of main area
+            document.getElementById('main-scroll-area').scrollTop = 0;
+        });
+
+    </script>
+</body>
+
+</html>

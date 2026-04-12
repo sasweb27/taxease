@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <defs>
+    <linearGradient id="logoGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#ffffff;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#cccccc;stop-opacity:1" />
+    </linearGradient>
+  </defs>
+  
+  <!-- Background Circle -->
+  <circle cx="100" cy="100" r="95" fill="#000000" stroke="#333333" stroke-width="2"/>
+  
+  <!-- T Letter - Main -->
+  <rect x="55" y="45" width="90" height="12" rx="2" fill="url(#logoGrad)"/>
+  <rect x="93" y="45" width="14" height="80" rx="2" fill="url(#logoGrad)"/>
+  
+  <!-- E Letter - Stylized -->
+  <rect x="55" y="135" width="50" height="8" rx="1" fill="#ffffff"/>
+  <rect x="55" y="150" width="40" height="6" rx="1" fill="#888888"/>
+  <rect x="55" y="162" width="50" height="8" rx="1" fill="#ffffff"/>
+  
+  <!-- Accent Line -->
+  <line x1="115" y1="135" x2="145" y2="135" stroke="#ffffff" stroke-width="3" stroke-linecap="round"/>
+  <line x1="115" y1="150" x2="135" y2="150" stroke="#666666" stroke-width="2" stroke-linecap="round"/>
+  <line x1="115" y1="162" x2="145" y2="162" stroke="#ffffff" stroke-width="3" stroke-linecap="round"/>
+</svg>
